@@ -6,7 +6,7 @@
 
 保留上游 AGPL-3.0-or-later LICENSE、NOTICE、COMMERCIAL-LICENSE.md。NOTICE 包含 AGPL 第 7 条对 Esri 安装的 SDK 程序集链接/传送的额外许可；它不授予 Esri 软件本身的分发许可。本包不包含这些专有程序集。COMMERCIAL-LICENSE 描述上游的商业许可渠道，不代表 EagleRanger 能代授该许可。
 
-本地调整见 `arcgis-pro-local-automation/assets/addin-source/LOCAL_CHANGES.md`：Pro 3.4/.NET 8、隔离插件身份、34 命令白名单、Buffer/Clip 限制、无 Python 回退、loopback TCP/HTTP、异步视图/布局控制和栅格配色接口。完整对应源码随二进制提供。新客户端、文档和地形算法按本仓库 AGPL-3.0-or-later 提供。
+本地调整见 `arcgis-pro-local-automation/assets/addin-source/LOCAL_CHANGES.md`：Pro 3.4/.NET 8、隔离插件身份、34 命令白名单、Buffer/Clip 限制、无 Python 回退、loopback TCP/HTTP、异步视图/布局控制和栅格配色接口。完整对应源码随二进制提供。新客户端和文档按本仓库 AGPL-3.0-or-later 提供。
 
 ## 调研和验证参考（未混入代码）
 

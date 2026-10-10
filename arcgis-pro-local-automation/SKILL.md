@@ -1,6 +1,6 @@
 ---
 name: arcgis-pro-local-automation
-description: 在 Windows 本地 ArcGIS Pro 中通过 SDK AddIn 和后台 ArcPy 操作地图、图层、布局、地理处理与地形配色，完成工程保存及出图验收。用于 ArcGIS Pro 自动化控制、APRX/GDB 分析和无鼠标制图；不用于在线 Portal 账号、许可管理或其他 GIS 软件。
+description: 在 Windows 本地 ArcGIS Pro 中通过 SDK AddIn 和后台 ArcPy 操作地图、图层、视图、布局与地理处理，完成工程保存及导出验收。用于 ArcGIS Pro 自动化控制和 APRX/GDB 操作；不用于地形配色方案、在线 Portal 账号、许可管理或其他 GIS 软件。
 ---
 
 # ArcGIS Pro 本地自动化操作与控制
@@ -11,7 +11,6 @@ description: 在 Windows 本地 ArcGIS Pro 中通过 SDK AddIn 和后台 ArcPy �
 
 - **前台地图、图层、视图和布局**：读 [连接与配置](references/setup.md)，使用 `scripts/bridge_client.py` 和内置 AddIn。插件基线是 Pro 3.4.3 / .NET 8 / Windows x64，34 个原生接口；前台 GP 只开放 Buffer、Clip。不是任意 ArcPy 代码执行器。
 - **栅格、水文、批量分析或后台文件生成**：读 [后台与验收](references/workflows.md)，使用接收方合法安装的 ArcGIS Pro Python / ArcPy 和真实存在的工具。不要把插件白名单当成 ArcPy 全部能力，也不要把工具清单当实测通过数。
-- **艺术地形和标准出图**：再读 [地形与制图](references/cartography.md)。三套预设位于 `assets/terrain-presets/`；是 DEM、坡度、晕渲合成 RGB 的算法，不是给任意 DEM 套用的动态色带。
 - 查能力与证据边界时读 [验证范围](references/validation.md)；需要构建或修改插件时，读 [构建方法](references/build.md) 及完整 `assets/addin-source/`。
 - 已有试错经验见 [已踩过的坑](references/known-pitfalls.md)，不附通用排障流程；新 bug 由接收方自行处理。
 

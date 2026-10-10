@@ -2,7 +2,7 @@
 
 面向 Codex / AI 助手的 **ArcGIS Pro 本地自动化**：不依赖模拟鼠标，通过原生 SDK AddIn 控制地图、图层、视图、布局和导出，通过已安装的 ArcPy 进行后台地理处理。
 
-关键词：ArcGIS Pro automation、ArcPy、GIS Skill、local MCP、APRX、GDB、SDK AddIn、no-mouse、terrain shading、cartographic export。
+关键词：ArcGIS Pro automation、ArcPy、GIS Skill、local MCP、APRX、GDB、SDK AddIn、no-mouse、map control、layout export。
 
 ## 包里有什么
 
@@ -11,7 +11,8 @@
 - 无第三方 Python 依赖的本地 TCP 客户端，默认只读、PID/工程核对、显式写入门禁、未知结果不自动重试。
 - 接收方配置、后台 ArcPy、工程保存与出图验收引导。
 - [我们已踩过的坑](arcgis-pro-local-automation/references/known-pitfalls.md)简记；不提供专门排障引导，新 bug 由接收方自行处理。
-- 红黄绿、森林绿、浅青绿三套地形算法和脱敏参数。
+
+本 Skill 只打包自动化操作与控制能力，不附带特定项目的地形配色或制图风格方案。原生栅格渲染器读取/设置接口仍保留，它们属于控制能力，不是配色预设。
 
 本包不包含 ArcGIS Pro、Esri SDK 程序集、许可证、Python 环境、原始地图、APRX/GDB/TIFF、账号或本机连接配置。接收方需合法安装 ArcGIS Pro 并自行准备数据与所需分析许可；其他 Pro 版本和 macOS 未验证。
 
@@ -28,10 +29,10 @@
 
 原功能基线在 2026-10-06 的 Pro 3.4.3 环境完成 34 个插件接口的分阶段验证，TCP 和 HTTP MCP 有真实调用；后台另有 36 个内置工具实测。两组不能混算，也不代表安装目录全部工具可用。
 
-本次 v0.1.0 公开包重新构建以去掉调试路径，执行离线客户端测试、结构、隐私和打包校验；**没有在真实 Pro 中加载本次新二进制**。原包的实测不冒充新包的安装验收。详见 [验证范围](arcgis-pro-local-automation/references/validation.md)。
+v0.1.1 公开包沿用去除调试路径后的插件二进制，移除了配色附件；26 项离线测试、结构、隐私和打包校验通过。**没有在真实 Pro 中加载此公开二进制**。原包的实测不冒充新包的安装验收。详见 [验证范围](arcgis-pro-local-automation/references/validation.md)。
 
 ## 来源和许可
 
-插件主要基于 [Knight60/ArcGIS-Pro-MCP](https://github.com/Knight60/ArcGIS-Pro-MCP)，固定 commit 和本地调整见 [来源说明](UPSTREAM.md)。保留 AGPL-3.0-or-later、NOTICE 和完整对应源码。本仓库新增客户端、文档与地形脚本同按 AGPL-3.0-or-later 提供；Esri 产品权利和许可另行适用。
+插件主要基于 [Knight60/ArcGIS-Pro-MCP](https://github.com/Knight60/ArcGIS-Pro-MCP)，固定 commit 和本地调整见 [来源说明](UPSTREAM.md)。保留 AGPL-3.0-or-later、NOTICE 和完整对应源码。本仓库新增客户端、文档同按 AGPL-3.0-or-later 提供；Esri 产品权利和许可另行适用。
 
 EagleRanger 提出需求、实测反馈和制图验收；OpenAI Codex 协助整理实现、迁移与验证。不代表上游或 Esri 对本包背书。
