@@ -1,0 +1,4 @@
+interface:
+  display_name: "GIS 自动化操作与控制"
+  short_description: "ArcGIS Pro 本地原生控制、后台 ArcPy 分析与地形制图验收"
+  default_prompt: "用 $arcgis-pro-local-automation 检查测试工程并规划本地 GIS 操作，先确认实例、工程和允许改动范围。"

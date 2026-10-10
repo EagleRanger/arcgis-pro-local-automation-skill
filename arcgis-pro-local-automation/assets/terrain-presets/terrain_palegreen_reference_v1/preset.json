@@ -1,0 +1,73 @@
+{
+  "id": "terrain_palegreen_reference_v1",
+  "name": "浅青绿 · 深山亮白低地",
+  "version": 1,
+  "approval": {
+    "status": "USER_ACCEPTED",
+    "date": "2026-10-06",
+    "scope": "v6第2种配色与地形表达"
+  },
+  "palette": [
+    "#FFFFFF",
+    "#F5FAF7",
+    "#E3F1E8",
+    "#D3E8DA",
+    "#ABD2B9",
+    "#8ABC9E",
+    "#70A98A",
+    "#579372",
+    "#44775D"
+  ],
+  "height_stops_m": [
+    0,
+    100,
+    250,
+    350,
+    550,
+    750,
+    1000,
+    1300,
+    2191
+  ],
+  "render": {
+    "height_sigma_cells": 1.15,
+    "slope_sigma_cells": 1.6,
+    "hillshade_sigma_cells": 0.55,
+    "slope_height_bias_max_m": 22,
+    "shade_gain": 0.55,
+    "shade_neutral": 0.7071068,
+    "shade_min": 0.78,
+    "shade_max": 1.025,
+    "gentle_slope_upper_deg": 9,
+    "gentle_slope_transition_deg": 7,
+    "white_weight_max": 0.64,
+    "white_target": [
+      255,
+      255,
+      255
+    ]
+  },
+  "native_hillshade": {
+    "azimuth": 315,
+    "altitude": 45,
+    "z_factor_display": 1.6
+  },
+  "native_rgb": {
+    "stretchType": "MinimumMaximum",
+    "stretchStatsType": "GlobalStats",
+    "min": 0,
+    "max": 255,
+    "gamma": 1,
+    "brightness": 0,
+    "contrast": 0
+  },
+  "layer_display": {
+    "transparency_percent": 0.0,
+    "blend_mode": "Alpha"
+  },
+  "future_adjustments": {
+    "transparency": "DEFERRED_BY_USER",
+    "note": "可能与参考图有细微透明度差别，用户后期再处理；本次冻结当前参数，未调整透明度。"
+  },
+  "scope_note": "艺术设色与真实晕渲合成为RGB；lyrx为样例显示层，不是可直接套到原始DEM的动态色带。150m展示网格；平滑参数以格为单位，其他分辨率需按物理尺度调整。"
+}

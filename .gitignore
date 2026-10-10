@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/__pycache__/
+*.pyc
+.env
+.venv/
+*.pdb
+local-receipts/
