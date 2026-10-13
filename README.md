@@ -36,3 +36,14 @@ v0.1.1 公开包沿用去除调试路径后的插件二进制，移除了配色�
 插件主要基于 [Knight60/ArcGIS-Pro-MCP](https://github.com/Knight60/ArcGIS-Pro-MCP)，固定 commit 和本地调整见 [来源说明](UPSTREAM.md)。保留 AGPL-3.0-or-later、NOTICE 和完整对应源码。本仓库新增客户端、文档同按 AGPL-3.0-or-later 提供；Esri 产品权利和许可另行适用。
 
 EagleRanger 提出需求、实测反馈和制图验收；OpenAI Codex 协助整理实现、迁移与验证。不代表上游或 Esri 对本包背书。
+
+
+<!-- windows-app-automation-collection:start -->
+## 合集导航
+
+分类：GIS / ArcGIS Pro 自动化。
+
+多软件分类索引与集中迁移包见 [Windows 多软件自动化合集](https://github.com/EagleRanger/windows-app-automation-skills)。本仓库继续独立维护，原有源码、版本、Release 和安装入口不变；是否内置及收录版本以合集说明为准。
+
+[一次下载完整合集](https://github.com/EagleRanger/windows-app-automation-skills/releases/latest)；单独使用本项目仍按本仓库原安装说明操作。
+<!-- windows-app-automation-collection:end -->
