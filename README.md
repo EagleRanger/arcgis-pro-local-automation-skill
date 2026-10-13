@@ -2,6 +2,10 @@
 
 面向 Codex / AI 助手的 **ArcGIS Pro 本地自动化**：不依赖模拟鼠标，通过原生 SDK AddIn 控制地图、图层、视图、布局和导出，通过已安装的 ArcPy 进行后台地理处理。
 
+<!-- project-support:start -->
+> 如果本项目对你或你的 AI 开发有帮助，下载使用或借鉴后，欢迎点个 [Star](https://github.com/EagleRanger/arcgis-pro-local-automation-skill) 支持，也让更多有同类需求的人找到它。
+<!-- project-support:end -->
+
 关键词：ArcGIS Pro automation、ArcPy、GIS Skill、local MCP、APRX、GDB、SDK AddIn、no-mouse、map control、layout export。
 
 ## 包里有什么
