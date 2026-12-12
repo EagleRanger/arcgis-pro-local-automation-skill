@@ -3,6 +3,9 @@ name: arcgis-pro-local-automation
 description: 在 Windows 本地 ArcGIS Pro 中通过 SDK AddIn 和后台 ArcPy 操作地图、图层、视图、布局与地理处理，完成工程保存及导出验收。用于 ArcGIS Pro 自动化控制和 APRX/GDB 操作；不用于地形配色方案、在线 Portal 账号、许可管理或其他 GIS 软件。
 ---
 
+安装前后都可在本 Skill 根目录使用 python -B -m unittest discover -s tests 核对内置插件和客户端。先核 Pro 版本、许可及同类插件，再按 references/setup.md 做只读握手，最后仅在获准的测试工程副本上验收。
+
+
 # ArcGIS Pro 本地自动化操作与控制
 
 以用户已打开的工程或明确提供的 APRX、输入数据和输出目录为对象。先确定目标及允许改动，再选择前台 AddIn 或后台 ArcPy；不因安装本 Skill 就获得修改工程、覆盖文件或上传数据的权限。

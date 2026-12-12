@@ -20,6 +20,14 @@
 
 本包不包含 ArcGIS Pro、Esri SDK 程序集、许可证、Python 环境、原始地图、APRX/GDB/TIFF、账号或本机连接配置。接收方需合法安装 ArcGIS Pro 并自行准备数据与所需分析许可；其他 Pro 版本和 macOS 未验证。
 
+## v0.1.2 更新
+
+安装目录内增加离线测试和许可副本。进入 `arcgis-pro-local-automation` 目录后运行 `python -B -m unittest discover -s tests`。AddIn 二进制、对应源码和接口保持原版。
+
+从[正式发布页](https://github.com/EagleRanger/arcgis-pro-local-automation-skill/releases/latest) 选择自定义 ZIP。对照该版本 SHA-256，解压到新目录，进入含有 `distribution.json` 的目录，用 `python -B verify_distribution.py` 验证文件。
+
+升级前将旧版备份到 Skill 搜索路径外，核对后再移出原目录。先在独立目录验证新版。需要回滚时，保留新目录并移到其他位置，确认原路径空闲后放回旧备份。 本次只更新 Skill 文件，无需为此替换正在使用的 AddIn。
+
 ## 给接收方：从这里开始
 
 1. 解压，把 **`arcgis-pro-local-automation` 整个文件夹**复制到你的 Codex Skills 目录，不是只复制 SKILL.md，也不是把仓库最外层当成 Skill。
