@@ -13,6 +13,8 @@ import socket
 import sys
 import time
 import uuid
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from layer_source_guard import parse_source_plan, normalize_sources,check_layers,check_layout,source_path,EXPORTS
 
 MAX_BYTES = 8 * 1024 * 1024
 READ_ONLY = frozenset({
@@ -239,7 +241,7 @@ def rpc(port, command, params, deadline):
         raise Unknown('Transport or response failure; inspect outputs before any retry') from exc
 
 
-def verify_project(port, expected, deadline):
+def verify_project(port, expected, deadline, *, details=False):
     data = rpc(port, 'get_project_info', {}, deadline)
     if not isinstance(data, dict):
         raise Unknown('Invalid project identity response')
@@ -249,7 +251,7 @@ def verify_project(port, expected, deadline):
         raise Unknown('Invalid project identity response') from exc
     if not same_path(actual, expected):
         raise Blocked('Project identity mismatch; operation not sent')
-    return actual
+    return data if details else actual
 
 
 def parser():
@@ -273,6 +275,7 @@ This client cannot lock Pro against another controller or provide server-side pa
     p.add_argument('--pid', type=int)
     p.add_argument('--instances-dir', default=str(Path(os.environ.get('LOCALAPPDATA', Path.home())) / 'ArcGIS-MCP/instances'))
     p.add_argument('--expected-project')
+    p.add_argument('--expected-sources-json', help='Map -> layer -> absolute local source; exact inventory for guarded exports')
     p.add_argument('--params-json', default='{}', help='Inline JSON object, not a file path')
     p.add_argument('--allow-write', action='store_true')
     p.add_argument('--output-root')
@@ -303,6 +306,12 @@ def run(args):
         except (ValueError, TypeError):
             raise Blocked('Invalid params-json')
         write, expected, target = prepare_command(args, params)
+        try:
+            raw_input=getattr(args,'expected_sources_json',None)
+            raw_sources=parse_source_plan(raw_input) if raw_input is not None else None
+            source_plan=normalize_sources(args.command,params,raw_sources)
+            if source_plan and expected is None:raise ValueError('Source guard requires expected-project')
+        except (ValueError,TypeError) as exc:raise Blocked(str(exc)) from exc
         pid, port = endpoint(args)
         record.update(pid=pid, port=port, write=write,
                       parameters_sha256=hashlib.sha256(args.params_json.encode()).hexdigest())
@@ -322,13 +331,37 @@ def run(args):
         if not isinstance(identity, dict) or type(identity.get('pid')) is not int or identity['pid'] != pid:
             raise Blocked('PID identity mismatch; requested operation not sent')
         if expected:
-            verify_project(port, expected, deadline)
+            info=verify_project(port, expected, deadline,details=bool(source_plan))
+        if source_plan:
+            def unique(name,items):
+                if not isinstance(items,list) or sum(isinstance(x,str) and x.casefold()==name.casefold() for x in (v.get('name') if isinstance(v,dict) else v for v in items))!=1:
+                    raise ValueError('Missing or ambiguous project target: '+name)
+            try:
+                for name in source_plan:unique(name,info.get('maps'))
+                if args.command=='export_layout':
+                    unique(params['layout_name'],info.get('layouts'))
+                    check_layout(rpc(port,'get_layout_info',{'layout_name':params['layout_name']},deadline),params['layout_name'],source_plan)
+                for name,sources in source_plan.items():
+                    if args.command=='get_layers':continue
+                    row=rpc(port,'get_layers',{'map_name':name,'include_basemap':True},deadline)
+                    check_layers(row,name,sources,exact=args.command in EXPORTS)
+            except ValueError as exc:raise Blocked(str(exc)) from exc
+            # Existing portable protocol does not pin a project between sockets.
+            if args.command!='get_layers':verify_project(port,expected,deadline)
+            record['expected_sources']=raw_sources
         # Recheck filesystem immediately before dispatch; another controller still
         # requires external single-writer coordination (the protocol has no lock).
         if target:
             output_target(str(target), args.output_root, shapefile=args.command == 'run_geoprocessing_tool')
         dispatched = True
         data = identity if args.command == 'ping' else rpc(port, args.command, params, deadline)
+        if source_plan and args.command in ('get_layers','get_layer_info'):
+            try:
+                names=source_plan[params['map_name']]
+                if args.command=='get_layers':check_layers(data,params['map_name'],names)
+                elif not isinstance(data,dict) or data.get('name')!=params['layer_name'] or source_path(data.get('data_source'))!=names[params['layer_name']]:
+                    raise ValueError('Selected layer source changed')
+            except ValueError as exc:raise Unknown(str(exc)) from exc
         current_project = None
         if write:
             try:
